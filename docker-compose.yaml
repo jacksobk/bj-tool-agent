@@ -1,0 +1,14 @@
+services:
+  agent:
+    build: .
+    ports:
+      - "8230:8230"
+    container_name: bj-backend-agent
+    restart: unless-stopped
+    volumes:
+      - ./logs:/code/logs
+    env_file:
+      - .env
+    environment:
+      - APP_ENVIRONMENT=PROD
+      - PORT=8230
